@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Magpie Pulse Network Security Configuration:
+  - Enforces HTTPS for Firebase / Google cloud services.
+  - Allows local HTTP for LAN (192.168.x.x / 10.x.x.x), Tailscale (100.64.x.x),
+    and Termux (127.0.0.1) Magpie gateways; public internet hosts are additionally
+    guarded at runtime by NetworkSecurityValidator to require HTTPS for bearer tokens.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">googleapis.com</domain>
+        <domain includeSubdomains="true">firebaseio.com</domain>
+        <domain includeSubdomains="true">firebaseapp.com</domain>
+        <domain includeSubdomains="true">google.com</domain>
+    </domain-config>
+</network-security-config>

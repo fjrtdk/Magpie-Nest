@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="magpie_secret_vault.xml" />
+        <exclude domain="database" path="magpie_pulse_telemetry.db" />
+        <exclude domain="database" path="magpie_pulse_telemetry.db-wal" />
+        <exclude domain="database" path="magpie_pulse_telemetry.db-shm" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="magpie_secret_vault.xml" />
+    </device-transfer>
+</data-extraction-rules>

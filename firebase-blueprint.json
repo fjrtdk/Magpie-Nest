@@ -1,0 +1,297 @@
+{
+  "entities": {
+    "UserSyncProfile": {
+      "title": "UserSyncProfile",
+      "description": "Authenticated user's Magpie Pulse cloud sync metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Authenticated Google account email."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Authenticated Google display name."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "createdAt", "updatedAt"]
+    },
+    "ModelPreference": {
+      "title": "ModelPreference",
+      "description": "Per-model disable/remove management state synced across devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "modelId": {
+          "type": "string",
+          "description": "Gateway model or group identifier (e.g. provider/model)."
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "Whether the model is disabled for sweeps and benchmarks."
+        },
+        "removed": {
+          "type": "boolean",
+          "description": "Whether the model is hidden/removed from active views."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "modelId", "disabled", "removed", "createdAt", "updatedAt"]
+    },
+    "ServerProfile": {
+      "title": "ServerProfile",
+      "description": "Saved Magpie gateway host and dual-port endpoint profile (keys remain device-local).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable node label."
+        },
+        "host": {
+          "type": "string",
+          "description": "Gateway IP address or hostname."
+        },
+        "gatewayPort": {
+          "type": "integer",
+          "description": "Inference gateway port (default 3425)."
+        },
+        "webUiPort": {
+          "type": "integer",
+          "description": "Magpie Web UI management port (default 3430)."
+        },
+        "groupsListPath": {
+          "type": "string",
+          "description": "HTTP path for listing routing groups."
+        },
+        "groupsSavePath": {
+          "type": "string",
+          "description": "HTTP path for saving routing groups."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether this profile is active."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "name", "host", "gatewayPort", "webUiPort", "groupsListPath", "groupsSavePath", "active", "createdAt", "updatedAt"]
+    },
+    "RoutingGroup": {
+      "title": "RoutingGroup",
+      "description": "Magpie routing pool configuration synced across devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "groupId": {
+          "type": "string",
+          "description": "Routing group identifier (e.g. group/daily-coding)."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["smart", "order", "rotate", "usage", "pace"],
+          "description": "Magpie routing policy."
+        },
+        "members": {
+          "type": "array",
+          "description": "Ordered member model/group IDs (max 50)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional routing group description."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "groupId", "mode", "members", "createdAt", "updatedAt"]
+    },
+    "BenchmarkRun": {
+      "title": "BenchmarkRun",
+      "description": "Historical SSE benchmark run synced to cloud.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "modelId": {
+          "type": "string",
+          "description": "Target model or group ID."
+        },
+        "provider": {
+          "type": "string",
+          "description": "Provider prefix."
+        },
+        "presetName": {
+          "type": "string",
+          "description": "Benchmark prompt preset title."
+        },
+        "promptText": {
+          "type": "string",
+          "description": "Prompt text used for the run."
+        },
+        "ttftMs": {
+          "type": "integer",
+          "description": "Measured Time to First Token in ms."
+        },
+        "tps": {
+          "type": "number",
+          "description": "Measured tokens per second."
+        },
+        "totalTimeMs": {
+          "type": "integer",
+          "description": "Total stream duration in ms."
+        },
+        "tokenCount": {
+          "type": "integer",
+          "description": "Total tokens streamed."
+        },
+        "outputSnippet": {
+          "type": "string",
+          "description": "Truncated output preview."
+        },
+        "success": {
+          "type": "boolean",
+          "description": "Whether the benchmark run succeeded."
+        },
+        "recordedAtMs": {
+          "type": "integer",
+          "description": "Client epoch timestamp in milliseconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "modelId", "provider", "presetName", "promptText", "ttftMs", "tps", "totalTimeMs", "tokenCount", "success", "recordedAtMs", "createdAt", "updatedAt"]
+    },
+    "HealthCheckRun": {
+      "title": "HealthCheckRun",
+      "description": "Historical lightweight health probe record synced to cloud.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "modelId": {
+          "type": "string",
+          "description": "Target model or group ID."
+        },
+        "provider": {
+          "type": "string",
+          "description": "Provider prefix."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["HEALTHY", "QUOTA_EXHAUSTED", "AUTH_ERROR", "DOWN_TIMEOUT", "UNTESTED"],
+          "description": "Health probe status."
+        },
+        "httpCode": {
+          "type": "integer",
+          "description": "HTTP status code returned by gateway."
+        },
+        "latencyMs": {
+          "type": "integer",
+          "description": "Probe latency in milliseconds."
+        },
+        "recordedAtMs": {
+          "type": "integer",
+          "description": "Client epoch timestamp in milliseconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "modelId", "provider", "status", "httpCode", "latencyMs", "recordedAtMs", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserSyncProfile" },
+      "description": "Owner-isolated user sync profile document."
+    },
+    "/users/{userId}/model_prefs/{docId}": {
+      "schema": { "$ref": "#/entities/ModelPreference" },
+      "description": "Owner-isolated disabled/removed model preferences."
+    },
+    "/users/{userId}/server_profiles/{docId}": {
+      "schema": { "$ref": "#/entities/ServerProfile" },
+      "description": "Owner-isolated saved Magpie server host/port profiles."
+    },
+    "/users/{userId}/routing_groups/{docId}": {
+      "schema": { "$ref": "#/entities/RoutingGroup" },
+      "description": "Owner-isolated Magpie routing group definitions."
+    },
+    "/users/{userId}/benchmark_history/{docId}": {
+      "schema": { "$ref": "#/entities/BenchmarkRun" },
+      "description": "Owner-isolated SSE benchmark run history."
+    },
+    "/users/{userId}/health_history/{docId}": {
+      "schema": { "$ref": "#/entities/HealthCheckRun" },
+      "description": "Owner-isolated health probe history."
+    }
+  }
+}

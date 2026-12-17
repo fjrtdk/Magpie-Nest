@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Magpie Pulse</string>
+    <string name="nav_health">Health</string>
+    <string name="nav_bench">Bench</string>
+    <string name="nav_ranks">Ranks</string>
+    <string name="nav_groups">Groups</string>
+    <string name="live_mode_active">LIVE GATEWAY</string>
+    <string name="run_health_sweep">Run Health Test</string>
+    <string name="start_race">Run Live Benchmark</string>
+    <string name="create_routing_group">Create Routing Group</string>
+    <string name="server_profiles">Server Profiles</string>
+</resources>

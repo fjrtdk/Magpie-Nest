@@ -1,0 +1,6 @@
+{
+  "name": "Magpie Pulse",
+  "description": "Developer companion and live SSE benchmark telemetry client for the open-source yetone/magpie LLM gateway.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

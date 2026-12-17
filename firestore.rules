@@ -1,0 +1,130 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /users/{userId} {
+      allow get, delete: if request.auth != null && request.auth.uid == userId;
+      allow list: if false;
+
+      allow create: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.keys().hasAll(['userId', 'createdAt', 'updatedAt']) &&
+        request.resource.data.keys().hasOnly(['userId', 'email', 'displayName', 'createdAt', 'updatedAt']) &&
+        request.resource.data.userId == userId &&
+        request.resource.data.createdAt is timestamp && request.resource.data.createdAt <= request.time &&
+        request.resource.data.updatedAt is timestamp && request.resource.data.updatedAt <= request.time;
+
+      allow update: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.userId == resource.data.userId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['email', 'displayName', 'updatedAt']) &&
+        request.resource.data.updatedAt is timestamp && request.resource.data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/model_prefs/{docId} {
+      allow read, delete: if request.auth != null && request.auth.uid == userId;
+
+      allow create: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.keys().hasAll(['userId', 'modelId', 'disabled', 'removed', 'createdAt', 'updatedAt']) &&
+        request.resource.data.keys().hasOnly(['userId', 'modelId', 'disabled', 'removed', 'createdAt', 'updatedAt']) &&
+        request.resource.data.userId == userId &&
+        request.resource.data.modelId is string && request.resource.data.modelId.size() <= 200 &&
+        request.resource.data.disabled is bool &&
+        request.resource.data.removed is bool &&
+        request.resource.data.createdAt is timestamp && request.resource.data.createdAt <= request.time &&
+        request.resource.data.updatedAt is timestamp && request.resource.data.updatedAt <= request.time;
+
+      allow update: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.userId == resource.data.userId &&
+        request.resource.data.modelId == resource.data.modelId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['disabled', 'removed', 'updatedAt']) &&
+        request.resource.data.disabled is bool &&
+        request.resource.data.removed is bool &&
+        request.resource.data.updatedAt is timestamp && request.resource.data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/server_profiles/{docId} {
+      allow read, delete: if request.auth != null && request.auth.uid == userId;
+
+      allow create: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.keys().hasAll(['userId', 'name', 'host', 'gatewayPort', 'webUiPort', 'groupsListPath', 'groupsSavePath', 'active', 'createdAt', 'updatedAt']) &&
+        request.resource.data.keys().hasOnly(['userId', 'name', 'host', 'gatewayPort', 'webUiPort', 'groupsListPath', 'groupsSavePath', 'active', 'createdAt', 'updatedAt']) &&
+        request.resource.data.userId == userId &&
+        request.resource.data.host is string && request.resource.data.host.size() <= 200 &&
+        request.resource.data.gatewayPort is int && request.resource.data.gatewayPort >= 1 && request.resource.data.gatewayPort <= 65535 &&
+        request.resource.data.webUiPort is int && request.resource.data.webUiPort >= 1 && request.resource.data.webUiPort <= 65535 &&
+        request.resource.data.active is bool &&
+        request.resource.data.createdAt is timestamp && request.resource.data.createdAt <= request.time &&
+        request.resource.data.updatedAt is timestamp && request.resource.data.updatedAt <= request.time;
+
+      allow update: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.userId == resource.data.userId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'host', 'gatewayPort', 'webUiPort', 'groupsListPath', 'groupsSavePath', 'active', 'updatedAt']) &&
+        request.resource.data.gatewayPort is int && request.resource.data.gatewayPort >= 1 && request.resource.data.gatewayPort <= 65535 &&
+        request.resource.data.webUiPort is int && request.resource.data.webUiPort >= 1 && request.resource.data.webUiPort <= 65535 &&
+        request.resource.data.updatedAt is timestamp && request.resource.data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/routing_groups/{docId} {
+      allow read, delete: if request.auth != null && request.auth.uid == userId;
+
+      allow create: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.keys().hasAll(['userId', 'groupId', 'mode', 'members', 'createdAt', 'updatedAt']) &&
+        request.resource.data.keys().hasOnly(['userId', 'groupId', 'mode', 'members', 'description', 'createdAt', 'updatedAt']) &&
+        request.resource.data.userId == userId &&
+        request.resource.data.groupId is string && request.resource.data.groupId.size() <= 150 &&
+        request.resource.data.mode in ['smart', 'order', 'rotate', 'usage', 'pace'] &&
+        request.resource.data.members is list && request.resource.data.members.size() <= 50 &&
+        request.resource.data.createdAt is timestamp && request.resource.data.createdAt <= request.time &&
+        request.resource.data.updatedAt is timestamp && request.resource.data.updatedAt <= request.time;
+
+      allow update: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.userId == resource.data.userId &&
+        request.resource.data.groupId == resource.data.groupId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['mode', 'members', 'description', 'updatedAt']) &&
+        request.resource.data.mode in ['smart', 'order', 'rotate', 'usage', 'pace'] &&
+        request.resource.data.members is list && request.resource.data.members.size() <= 50 &&
+        request.resource.data.updatedAt is timestamp && request.resource.data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/benchmark_history/{docId} {
+      allow read, delete: if request.auth != null && request.auth.uid == userId;
+
+      allow create: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.keys().hasAll(['userId', 'modelId', 'provider', 'presetName', 'promptText', 'ttftMs', 'tps', 'totalTimeMs', 'tokenCount', 'success', 'recordedAtMs', 'createdAt', 'updatedAt']) &&
+        request.resource.data.keys().hasOnly(['userId', 'modelId', 'provider', 'presetName', 'promptText', 'ttftMs', 'tps', 'totalTimeMs', 'tokenCount', 'outputSnippet', 'success', 'recordedAtMs', 'createdAt', 'updatedAt']) &&
+        request.resource.data.userId == userId &&
+        request.resource.data.modelId is string && request.resource.data.modelId.size() <= 200 &&
+        request.resource.data.ttftMs is int && request.resource.data.ttftMs >= 0 &&
+        request.resource.data.tps is number && request.resource.data.tps >= 0 &&
+        request.resource.data.success is bool &&
+        request.resource.data.recordedAtMs is int && request.resource.data.recordedAtMs >= 0 &&
+        request.resource.data.createdAt is timestamp && request.resource.data.createdAt <= request.time &&
+        request.resource.data.updatedAt is timestamp && request.resource.data.updatedAt <= request.time;
+
+      allow update: if false;
+    }
+
+    match /users/{userId}/health_history/{docId} {
+      allow read, delete: if request.auth != null && request.auth.uid == userId;
+
+      allow create: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.keys().hasAll(['userId', 'modelId', 'provider', 'status', 'httpCode', 'latencyMs', 'recordedAtMs', 'createdAt', 'updatedAt']) &&
+        request.resource.data.keys().hasOnly(['userId', 'modelId', 'provider', 'status', 'httpCode', 'latencyMs', 'recordedAtMs', 'createdAt', 'updatedAt']) &&
+        request.resource.data.userId == userId &&
+        request.resource.data.status in ['HEALTHY', 'QUOTA_EXHAUSTED', 'AUTH_ERROR', 'DOWN_TIMEOUT', 'UNTESTED'] &&
+        request.resource.data.httpCode is int && request.resource.data.httpCode >= 0 && request.resource.data.httpCode <= 999 &&
+        request.resource.data.latencyMs is int && request.resource.data.latencyMs >= 0 &&
+        request.resource.data.recordedAtMs is int && request.resource.data.recordedAtMs >= 0 &&
+        request.resource.data.createdAt is timestamp && request.resource.data.createdAt <= request.time &&
+        request.resource.data.updatedAt is timestamp && request.resource.data.updatedAt <= request.time;
+
+      allow update: if false;
+    }
+  }
+}
