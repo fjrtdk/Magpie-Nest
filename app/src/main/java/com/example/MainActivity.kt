@@ -699,7 +699,7 @@ fun MagpiePulseApp(
 }
 
 @Composable
-private fun StudioMinimalTopHeader(
+internal fun StudioMinimalTopHeader(
     hostLabel: String,
     isHttps: Boolean,
     isConnecting: Boolean,
@@ -868,7 +868,7 @@ private fun StudioMinimalTopHeader(
 }
 
 @Composable
-private fun StudioFloatingDockNavBar(
+internal fun StudioFloatingDockNavBar(
     currentTab: MainTab,
     onSelectTab: (MainTab) -> Unit
 ) {

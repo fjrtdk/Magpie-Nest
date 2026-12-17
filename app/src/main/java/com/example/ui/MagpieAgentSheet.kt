@@ -130,6 +130,63 @@ fun MagpieAgentSheet(
     onOpenServerSettings: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = CarbonSurfaceModal,
+        contentColor = InkPrimary
+    ) {
+        MagpieAgentSheetContent(
+            selectedTab = selectedTab,
+            agentModelId = agentModelId,
+            availableModels = availableModels,
+            isThinking = isThinking,
+            errorMessage = errorMessage,
+            taskPromptInput = taskPromptInput,
+            taskSuggestedGroup = taskSuggestedGroup,
+            smartSuggestions = smartSuggestions,
+            chatMessages = chatMessages,
+            onSelectTab = onSelectTab,
+            onSelectAgentModel = onSelectAgentModel,
+            onTaskPromptChange = onTaskPromptChange,
+            onRunTaskGroupBuilder = onRunTaskGroupBuilder,
+            onRefreshSmartSuggestions = onRefreshSmartSuggestions,
+            onExecuteSmartSuggestion = onExecuteSmartSuggestion,
+            onApplySuggestedGroupDirect = onApplySuggestedGroupDirect,
+            onCustomizeSuggestedGroup = onCustomizeSuggestedGroup,
+            onSendChatQuestion = onSendChatQuestion,
+            onClearChat = onClearChat,
+            onOpenServerSettings = onOpenServerSettings,
+            onDismiss = onDismiss
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun MagpieAgentSheetContent(
+    selectedTab: AgentSheetTab,
+    agentModelId: String,
+    availableModels: List<MagpieModelItem>,
+    isThinking: Boolean,
+    errorMessage: String?,
+    taskPromptInput: String,
+    taskSuggestedGroup: AiSuggestedGroup?,
+    smartSuggestions: List<AiSmartSuggestion>,
+    chatMessages: List<AgentChatMessage>,
+    onSelectTab: (AgentSheetTab) -> Unit,
+    onSelectAgentModel: (String) -> Unit,
+    onTaskPromptChange: (String) -> Unit,
+    onRunTaskGroupBuilder: (String) -> Unit,
+    onRefreshSmartSuggestions: () -> Unit,
+    onExecuteSmartSuggestion: (AiSmartSuggestion) -> Unit,
+    onApplySuggestedGroupDirect: (AiSuggestedGroup) -> Unit,
+    onCustomizeSuggestedGroup: (AiSuggestedGroup) -> Unit,
+    onSendChatQuestion: (String) -> Unit,
+    onClearChat: () -> Unit,
+    onOpenServerSettings: () -> Unit,
+    onDismiss: () -> Unit
+) {
     var modelPickerExpanded by remember { mutableStateOf(false) }
     var chatInput by remember { mutableStateOf("") }
     var metricsGuideExpanded by remember { mutableStateOf(chatMessages.isEmpty()) }
@@ -145,19 +202,13 @@ fun MagpieAgentSheet(
         }
     }
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = CarbonSurfaceModal,
-        contentColor = InkPrimary
-    ) {
-        LazyColumn(
-            state = listState,
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(max = 680.dp)
-                .padding(horizontal = 20.dp)
-                .testTag("magpie_agent_sheet"),
+    LazyColumn(
+        state = listState,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(max = 680.dp)
+            .padding(horizontal = 20.dp)
+            .testTag("magpie_agent_sheet"),
             contentPadding = PaddingValues(bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
@@ -788,7 +839,6 @@ fun MagpieAgentSheet(
                     }
                 }
         }
-    }
 }
 
 @Composable
